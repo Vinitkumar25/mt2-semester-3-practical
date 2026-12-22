@@ -1,0 +1,24 @@
+
+import express from "express";
+
+const app = express();
+
+app.get("/", (req, res) => {
+    res.status(200).send(`
+        <h1>Welcome to ABC Company</h1>
+        <p>Employee Directory Application</p>
+    `);
+});
+
+app.get("/contact", (req, res) => {
+    res.status(200).send(`
+        <h1>Contact Us</h1>
+        <p>Company: ABC Company</p>
+        <p>Address: Noida, Uttar Pradesh</p>
+        <p>Working Hours: 9 AM to 6 PM</p>
+    `);
+});
+
+app.listen(5000, () => {
+    console.log("Server running at http://localhost:5000");
+});
