@@ -1,0 +1,14 @@
+
+db.employees.find(
+    {
+        salary: {
+            $gte: 45000,
+            $lte: 55000
+        }
+    },
+    {
+        _id: 0,
+        name: 1,
+        salary: 1
+    }
+);
