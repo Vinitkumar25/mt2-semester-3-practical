@@ -1,0 +1,11 @@
+
+db.employees.find({
+    department: {
+        $in: ["HR", "Finance"]
+    },
+    leavesLeft: {
+        $gte: 1
+    }
+}).sort({
+    salary: -1
+});
