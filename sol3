@@ -1,0 +1,90 @@
+
+import express from "express";
+
+const app = express();
+
+app.use(express.json());
+
+let employees = [
+    { id: 1, name: "Anil Kumar", department: "HR", salary: 55000 },
+    { id: 2, name: "Pooja Sharma", department: "IT", salary: 60000 }
+];
+
+// POST - Add employee
+app.post("/employees", (req, res) => {
+    const { id, name, department, salary } = req.body;
+
+    if (
+        id === undefined ||
+        !name ||
+        !department ||
+        typeof salary !== "number" ||
+        salary <= 0
+    ) {
+        return res.status(400).json({
+            message: "Invalid or missing fields"
+        });
+    }
+
+    const existing = employees.find(emp => emp.id === id);
+
+    if (existing) {
+        return res.status(409).json({
+            message: "Employee already exists"
+        });
+    }
+
+    const newEmployee = { id, name, department, salary };
+
+    employees.push(newEmployee);
+
+    res.status(201).json({
+        message: "Employee added successfully",
+        employee: newEmployee
+    });
+});
+
+// PUT - Update employee
+app.put("/employees/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const employee = employees.find(emp => emp.id === id);
+
+    if (!employee) {
+        return res.status(404).json({
+            message: "Employee not found"
+        });
+    }
+
+    const { id: ignoredId, ...updates } = req.body;
+
+    Object.assign(employee, updates);
+
+    res.status(200).json({
+        message: "Employee updated successfully",
+        employee
+    });
+});
+
+// DELETE - Delete employee
+app.delete("/employees/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const index = employees.findIndex(emp => emp.id === id);
+
+    if (index === -1) {
+        return res.status(404).json({
+            message: "Employee not found"
+        });
+    }
+
+    employees.splice(index, 1);
+
+    res.status(200).json({
+        message: "Employee deleted successfully"
+    });
+});
+
+app.listen(5000, () => {
+    console.log("Server running on port 5000");
+});
