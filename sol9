@@ -1,0 +1,53 @@
+
+db.employees.bulkWrite([
+
+    // 1. Insert new employee
+    {
+        insertOne: {
+            document: {
+                id: 8,
+                name: "Amit Singh",
+                department: "HR",
+                designation: "Executive",
+                salary: 40000,
+                leavesLeft: 10
+            }
+        }
+    },
+
+    // 2. Reduce employee 1 leaves by 2
+    {
+        updateOne: {
+            filter: { id: 1 },
+            update: {
+                $inc: { leavesLeft: -2 }
+            }
+        }
+    },
+
+    // 3. Set salary of employee 25
+    // Create if not exists
+    {
+        updateOne: {
+            filter: { id: 25 },
+            update: {
+                $set: { salary: 40000 },
+                $setOnInsert: {
+                    name: "New Employee",
+                    department: "IT",
+                    designation: "Developer",
+                    leavesLeft: 10
+                }
+            },
+            upsert: true
+        }
+    },
+
+    // 4. Delete employees having zero leaves
+    {
+        deleteMany: {
+            filter: { leavesLeft: 0 }
+        }
+    }
+
+]);
