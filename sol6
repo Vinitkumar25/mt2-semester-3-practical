@@ -1,0 +1,14 @@
+
+db.employees.insertOne({
+    id: 7,
+    name: "Meera Joshi",
+    department: "IT",
+    designation: "Developer",
+    salary: 58000,
+    leavesLeft: 15
+});
+
+// Display all IT employees
+db.employees.find({
+    department: "IT"
+});
