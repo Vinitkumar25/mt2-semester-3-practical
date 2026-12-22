@@ -1,0 +1,44 @@
+
+import express from "express";
+
+const app = express();
+
+const employees = [
+    { id: 1, name: "Anil Kumar", department: "HR" },
+    { id: 2, name: "Pooja Sharma", department: "IT" },
+    { id: 3, name: "Rahul Verma", department: "IT" }
+];
+
+// Get all employees or filter by department
+app.get("/employees", (req, res) => {
+    const department = req.query.department;
+
+    if (department) {
+        const result = employees.filter(
+            emp => emp.department === department
+        );
+
+        return res.status(200).json(result);
+    }
+
+    res.status(200).json(employees);
+});
+
+// Get employee by ID
+app.get("/employees/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const employee = employees.find(emp => emp.id === id);
+
+    if (!employee) {
+        return res.status(404).json({
+            message: "Employee not found"
+        });
+    }
+
+    res.status(200).json(employee);
+});
+
+app.listen(5000, () => {
+    console.log("Server running on port 5000");
+});
