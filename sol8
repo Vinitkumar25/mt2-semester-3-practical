@@ -1,0 +1,24 @@
+
+// Increase salary of all IT employees
+db.employees.updateMany(
+    {
+        department: "IT"
+    },
+    {
+        $inc: {
+            salary: 4000
+        }
+    }
+);
+
+// Add skill without duplicate
+db.employees.updateOne(
+    {
+        id: 2
+    },
+    {
+        $addToSet: {
+            skills: "team-lead"
+        }
+    }
+);
