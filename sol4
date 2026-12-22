@@ -1,0 +1,43 @@
+
+import express from "express";
+
+const app = express();
+
+// Logging middleware
+app.use((req, res, next) => {
+    console.log(req.method, req.url);
+    next();
+});
+
+// JSON middleware
+app.use(express.json());
+
+// Sample route
+app.get("/", (req, res) => {
+    res.send("Welcome to ABC Company");
+});
+
+// Unknown route middleware
+app.use((req, res) => {
+    res.status(404).json({
+        message: "Route not found"
+    });
+});
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+
+    if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+        return res.status(400).json({
+            message: "Invalid JSON format"
+        });
+    }
+
+    res.status(500).json({
+        message: "Internal Server Error"
+    });
+});
+
+app.listen(5000, () => {
+    console.log("Server running on port 5000");
+});
